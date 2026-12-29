@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mergulho | Treino de IntersectionObserver</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo" id="topo">
+    <strong class="logo">Mergulho</strong>
+    <nav>
+      <a href="#sol">Luz</a>
+      <a href="#penumbra">Penumbra</a>
+      <a href="#meianoite">Meia-noite</a>
+      <a href="#abismo">Abissal e hadal</a>
+    </nav>
+    <span class="contador">Cards vistos: <b id="vistos">0</b>/36</span>
+  </header>
+
+  <section class="hero" id="hero">
+    <p>36 criaturas em 4 profundidades</p>
+    <h1>Quanto mais você rola,<br>mais fundo vai.</h1>
+    <span class="seta">↓</span>
+  </section>
+
+  <section class="numeros" id="numeros">
+    <div><b class="numero" data-alvo="36">0</b><span>criaturas</span></div>
+    <div><b class="numero" data-alvo="4">0</b><span>zonas</span></div>
+    <div><b class="numero" data-alvo="10900">0</b><span>metros de fundo</span></div>
+  </section>
+
+  <main>
+
+    <section class="zona" id="sol">
+      <div class="titulo">
+        <small>0 a 200 m</small>
+        <h2>Zona da luz</h2>
+        <p>Onde o sol ainda alcança e a fotossíntese acontece.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <div class="icone">🐢</div>
+          <h3>Tartaruga-verde</h3>
+          <p>Adulta, come principalmente algas e capim marinho.</p>
+          <span class="prof">5 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐬</div>
+          <h3>Golfinho</h3>
+          <p>Usa ecolocalização para encontrar presas.</p>
+          <span class="prof">20 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐠</div>
+          <h3>Peixe-palhaço</h3>
+          <p>Vive protegido entre os tentáculos de anêmonas.</p>
+          <span class="prof">12 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦈</div>
+          <h3>Tubarão-baleia</h3>
+          <p>É o maior peixe do mundo e se alimenta por filtração.</p>
+          <span class="prof">50 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🪼</div>
+          <h3>Água-viva-da-lua</h3>
+          <p>Não tem cérebro, coração nem sangue.</p>
+          <span class="prof">15 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐙</div>
+          <h3>Polvo-comum</h3>
+          <p>Tem três corações e sangue azul.</p>
+          <span class="prof">40 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐡</div>
+          <h3>Baiacu</h3>
+          <p>Infla o corpo para afastar predadores.</p>
+          <span class="prof">30 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦀</div>
+          <h3>Caranguejo</h3>
+          <p>Tem dez patas, contando as pinças.</p>
+          <span class="prof">8 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐋</div>
+          <h3>Baleia-jubarte</h3>
+          <p>Os machos produzem cantos longos e complexos.</p>
+          <span class="prof">100 m</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="zona" id="penumbra">
+      <div class="titulo">
+        <small>200 a 1.000 m</small>
+        <h2>Zona da penumbra</h2>
+        <p>Pouca luz. Muitos animais produzem a própria.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <div class="icone">🐟</div>
+          <h3>Peixe-lanterna</h3>
+          <p>Tem órgãos que brilham no escuro.</p>
+          <span class="prof">300 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦑</div>
+          <h3>Lula-vaga-lume</h3>
+          <p>Emite luz azul por milhares de pontos no corpo.</p>
+          <span class="prof">350 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐠</div>
+          <h3>Peixe-machado</h3>
+          <p>Brilha por baixo para disfarçar a própria sombra.</p>
+          <span class="prof">400 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">👁️</div>
+          <h3>Peixe-cabeça-transparente</h3>
+          <p>Seus olhos ficam dentro de uma cabeça translúcida.</p>
+          <span class="prof">600 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐚</div>
+          <h3>Náutilo</h3>
+          <p>Controla a flutuação usando câmaras na concha.</p>
+          <span class="prof">300 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🗡️</div>
+          <h3>Peixe-espada</h3>
+          <p>Aquece os olhos para enxergar melhor no frio.</p>
+          <span class="prof">550 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐍</div>
+          <h3>Peixe-víbora</h3>
+          <p>Os dentes são tão longos que ficam fora da boca.</p>
+          <span class="prof">700 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦐</div>
+          <h3>Camarão-do-fundo</h3>
+          <p>Algumas espécies soltam uma nuvem luminosa para fugir.</p>
+          <span class="prof">800 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐳</div>
+          <h3>Cachalote</h3>
+          <p>Mergulha fundo para caçar lulas.</p>
+          <span class="prof">900 m</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="zona" id="meianoite">
+      <div class="titulo">
+        <small>1.000 a 4.000 m</small>
+        <h2>Zona da meia-noite</h2>
+        <p>Sem luz do sol. Frio e pressão enorme.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <div class="icone">🎣</div>
+          <h3>Peixe-pescador</h3>
+          <p>A fêmea atrai presas com uma isca luminosa.</p>
+          <span class="prof">1.500 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦑</div>
+          <h3>Lula-vampiro</h3>
+          <p>Se alimenta sobretudo de detritos que caem de cima.</p>
+          <span class="prof">1.100 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐙</div>
+          <h3>Polvo-dumbo</h3>
+          <p>Nada batendo abas que parecem orelhas.</p>
+          <span class="prof">3.000 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐟</div>
+          <h3>Enguia-pelicano</h3>
+          <p>Sua boca é enorme em relação ao corpo.</p>
+          <span class="prof">2.000 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦈</div>
+          <h3>Tubarão-cobra</h3>
+          <p>Tem um corpo alongado e dentes em várias fileiras.</p>
+          <span class="prof">1.200 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🪼</div>
+          <h3>Água-viva Atolla</h3>
+          <p>Quando atacada, pisca em círculos como um alarme.</p>
+          <span class="prof">1.600 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐡</div>
+          <h3>Peixe-bolha</h3>
+          <p>Fora da água, a falta de pressão deforma seu corpo.</p>
+          <span class="prof">1.000 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🪱</div>
+          <h3>Verme-tubícola</h3>
+          <p>Vive de bactérias junto a fontes hidrotermais.</p>
+          <span class="prof">2.500 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🕷️</div>
+          <h3>Aranha-do-mar</h3>
+          <p>Parte da digestão acontece dentro das pernas.</p>
+          <span class="prof">2.200 m</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="zona" id="abismo">
+      <div class="titulo">
+        <small>Abaixo de 4.000 m</small>
+        <h2>Zona abissal e hadal</h2>
+        <p>O fundo do mundo, ainda pouco explorado.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <div class="icone">⭐</div>
+          <h3>Estrela-quebradiça</h3>
+          <p>Consegue regenerar braços perdidos.</p>
+          <span class="prof">4.500 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🥒</div>
+          <h3>Pepino-do-mar</h3>
+          <p>Recicla a matéria orgânica do sedimento.</p>
+          <span class="prof">5.000 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐟</div>
+          <h3>Peixe-tripé</h3>
+          <p>Apoia-se no fundo com nadadeiras muito longas.</p>
+          <span class="prof">4.700 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐙</div>
+          <h3>Polvo-dumbo hadal</h3>
+          <p>Um dos polvos já vistos em maior profundidade.</p>
+          <span class="prof">6.900 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦐</div>
+          <h3>Anfípode gigante</h3>
+          <p>Parente dos camarões que passa de 30 cm.</p>
+          <span class="prof">7.000 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🐠</div>
+          <h3>Peixe-caracol</h3>
+          <p>Está entre os peixes que vivem mais fundo.</p>
+          <span class="prof">8.000 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🧽</div>
+          <h3>Esponja-de-vidro</h3>
+          <p>Seu esqueleto é feito de sílica.</p>
+          <span class="prof">4.200 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🦠</div>
+          <h3>Xenofióforo</h3>
+          <p>Um ser de uma só célula que pode passar de 10 cm.</p>
+          <span class="prof">8.500 m</span>
+        </article>
+        <article class="card">
+          <div class="icone">🔬</div>
+          <h3>Foraminífero</h3>
+          <p>Organismo unicelular achado na Fossa das Marianas.</p>
+          <span class="prof">10.900 m</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="sentinela" id="sentinela">Você chegou ao fundo 🌑</div>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
